@@ -4,6 +4,9 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, FileResponse
 from typing import Optional
 import os
+import sys
+sys.path.append('..')
+from config import CORS_ORIGINS, STATIC_DIR, STATIC_URL_PATH
 from app.dashboards import (
     # KPIs originales
     get_kpi_estado_documentos, get_kpi_vida_util, get_kpi_preferencia,
@@ -22,12 +25,12 @@ app = FastAPI(
 )
 
 # Configuración de archivos estáticos
-app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount(STATIC_URL_PATH, StaticFiles(directory=STATIC_DIR), name="static")
 
 # Configuración CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:3001", "http://127.0.0.1:8000"],
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -37,6 +40,16 @@ app.add_middleware(
 def root():
     """Página principal del dashboard visual"""
     return FileResponse('static/index.html')
+
+@app.get("/config")
+def get_config():
+    """Configuración del cliente"""
+    from config import HOST, PORT
+    return {
+        "baseUrl": f"http://{HOST}:{PORT}",
+        "host": HOST,
+        "port": PORT
+    }
 
 @app.get("/api")
 def api_info():

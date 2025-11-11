@@ -197,6 +197,19 @@ venv\Scripts\activate  # Windows
 pip install -r requirements.txt
 ```
 
+4. **Configurar el servidor**:
+
+**Opción A - Configuración automática:**
+```bash
+python setup_config.py
+```
+
+**Opción B - Configuración manual:**
+```bash
+cp config.example.py config.py
+# Editar config.py según tus necesidades
+```
+
 ### Dependencias Principales
 ```
 fastapi==0.115.12
@@ -207,16 +220,45 @@ strawberry-graphql==0.270.4
 python-multipart==0.0.19
 ```
 
+## Configuración de Red
+
+El sistema utiliza configuración centralizada para host y puerto:
+
+### Configuraciones Predefinidas:
+
+**Desarrollo Local:**
+```python
+HOST = "127.0.0.1"  # Solo acceso local
+PORT = 8000
+```
+
+**Desarrollo en Red:**
+```python
+HOST = "0.0.0.0"    # Acceso desde la red
+PORT = 8000
+```
+
+**Producción:**
+```python
+HOST = "0.0.0.0"    # Acceso público
+PORT = 80           # Puerto estándar HTTP
+```
+
+### Script de Configuración Rápida:
+```bash
+python setup_config.py
+```
+
 ## Ejecución del Sistema
 
-### Opción 1: Ejecución Directa
+### Opción 1: Ejecución Directa (Recomendada)
 ```bash
 python run.py
 ```
 
-### Opción 2: Con Uvicorn
+### Opción 2: Con Uvicorn Manual
 ```bash
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 ### Opción 3: Docker (Opcional)

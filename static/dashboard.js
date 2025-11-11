@@ -3,14 +3,28 @@ class DashboardController {
     constructor() {
         this.charts = {};
         this.autoRefreshInterval = null;
+        this.baseUrl = 'http://127.0.0.1:8000'; // Default fallback
         this.init();
     }
 
     async init() {
+        await this.loadConfig();
         await this.setupDateRangePicker();
         await this.loadInitialData();
         this.setupAutoRefresh();
         this.setupEventListeners();
+    }
+
+    async loadConfig() {
+        try {
+            const response = await fetch('/config');
+            if (response.ok) {
+                const config = await response.json();
+                this.baseUrl = config.baseUrl;
+            }
+        } catch (error) {
+            console.warn('Could not load config, using default baseUrl:', this.baseUrl);
+        }
     }
 
     setupDateRangePicker() {
@@ -108,7 +122,7 @@ class DashboardController {
     }
 
     async fetchAPI(endpoint) {
-        const response = await fetch(`http://127.0.0.1:8000${endpoint}`);
+        const response = await fetch(`${this.baseUrl}${endpoint}`);
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -552,7 +566,7 @@ class DashboardController {
         responseContainer.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin me-2"></i>Procesando consulta...</div>';
         
         try {
-            const response = await fetch('http://127.0.0.1:8000/ia/consulta', {
+            const response = await fetch(`${this.baseUrl}/ia/consulta`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

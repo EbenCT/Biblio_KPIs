@@ -253,6 +253,9 @@ secrets.json
 .secrets
 credentials.json
 
+# Configuration files (keep example, ignore actual config)
+# config.py  # Descomenta esta línea si quieres que config.py no se suba al repo
+
 # Large data files (uncomment if you don't want to track CSV data)
 # data/*.csv
 # *.csv
