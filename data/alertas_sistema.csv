@@ -1,0 +1,16 @@
+id_alerta,fecha_hora,tipo_alerta,nivel_prioridad,descripcion,generado_por,usuario_afectado,estado,resuelto_por,fecha_resolucion
+1,2024-11-01 14:00:25,Reconocimiento Fallido,Media,Reconocimiento facial falló después de 3 intentos,Sistema IA,5,Resuelto,Guardia,2024-11-01 14:05:00
+2,2024-11-02 17:45:30,Tiempo Excedido,Baja,Usuario permaneció más de 8 horas en biblioteca,Agente Inteligente,7,Cerrado,Automatico,2024-11-02 18:00:00
+3,2024-11-03 08:00:15,Reconocimiento Fallido,Media,Baja confianza en reconocimiento facial (72.4%),Sistema IA,10,Resuelto,Guardia,2024-11-03 08:10:00
+4,2024-11-04 23:30:00,Acceso Fuera Horario,Alta,Intento de acceso fuera del horario permitido,Sistema,25,En Proceso,Seguridad,
+5,2024-11-04 09:01:10,Reconocimiento Fallido,Media,Múltiples fallos de reconocimiento facial,Sistema IA,14,Resuelto,Guardia,2024-11-04 09:15:00
+6,2024-11-05 14:30:55,Reconocimiento Fallido,Media,Confianza baja en reconocimiento (70.1%),Sistema IA,21,Resuelto,Guardia,2024-11-05 14:35:00
+7,2024-11-06 19:15:00,Comportamiento Anómalo,Alta,Patrón de acceso inusual detectado,ML Anomalías,23,En Proceso,Seguridad,
+8,2024-11-07 11:15:42,Reconocimiento Fallido,Media,Fallo en reconocimiento facial,Sistema IA,27,Resuelto,Guardia,2024-11-07 11:20:00
+9,2024-11-08 02:30:00,Intrusión,Crítica,Movimiento detectado en horario no autorizado,Cámaras ML,NULL,Abierto,Seguridad,
+10,2024-11-09 08:15:20,Reconocimiento Fallido,Media,Baja confianza en reconocimiento (69.5%),Sistema IA,8,Resuelto,Guardia,2024-11-09 08:25:00
+11,2024-11-09 16:45:00,Capacidad Máxima,Media,Biblioteca alcanzó capacidad máxima,Contador Personas,NULL,Cerrado,Automatico,2024-11-09 17:00:00
+12,2024-11-10 18:30:00,Objeto Olvidado,Baja,Objeto detectado sin movimiento por más de 2 horas,Vision ML,NULL,En Proceso,Limpieza,
+13,2024-11-10 20:00:00,Sistema,Alta,Fallo en comunicación con servidor de reconocimiento,Monitor Sistema,NULL,Abierto,IT,
+14,2024-11-11 07:45:00,Mantenimiento,Baja,Mantenimiento programado de cámaras iniciado,Agente Inteligente,NULL,En Proceso,Mantenimiento,
+15,2024-11-11 10:30:00,Comportamiento Anómalo,Media,Usuario con múltiples accesos en corto tiempo,ML Anomalías,15,En Proceso,Seguridad,
