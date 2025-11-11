@@ -2,12 +2,15 @@
 # IP: 64.227.59.183 Puerto: 8010
 
 # Configuración del servidor
-HOST = "0.0.0.0"  # Escucha en todas las interfaces para servidor público
+HOST = "0.0.0.0"  # Escucha en todas las interfaces del servidor
 PORT = 8010
 DEBUG = False  # Producción, sin debug
 
-# URLs base
-BASE_URL = f"http://{HOST}:{PORT}"
+# IP pública para el frontend (la que ve el navegador)
+PUBLIC_HOST = "64.227.59.183"
+
+# URLs base - Usar IP pública para el frontend
+BASE_URL = f"http://{PUBLIC_HOST}:{PORT}"
 
 # Configuración CORS - Incluye tu IP pública
 CORS_ORIGINS = [

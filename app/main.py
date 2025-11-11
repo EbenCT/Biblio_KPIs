@@ -44,10 +44,17 @@ def root():
 @app.get("/config")
 def get_config():
     """Configuración del cliente"""
-    from config import HOST, PORT
+    from config import PORT
+    try:
+        from config import PUBLIC_HOST
+        host = PUBLIC_HOST
+    except ImportError:
+        from config import HOST
+        host = HOST
+    
     return {
-        "baseUrl": f"http://{HOST}:{PORT}",
-        "host": HOST,
+        "baseUrl": f"http://{host}:{PORT}",
+        "host": host,
         "port": PORT
     }
 
